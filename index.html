@@ -3,48 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bigg Boss Finale Night</title>
-<meta name="claude:search" content="A playful, phone-first digital invitation made of separate pages, to watch a reality TV season finale together over a Discord stream tonight. The viewer opens an envelope, steps through cards with a Next button, tries to say no to a runaway button, picks a winner and a forfeit, reads the house rules and sends a reply by WhatsApp. Dark, neon-red stage look.">
+<title>Finale Night, Just Us</title>
+<meta name="claude:search" content="A romantic, phone-first digital invitation made of separate pages, to watch a reality TV season finale together over a Discord stream tonight. The viewer opens a wax-sealed envelope, steps through cards with a Next button, tries to say no to a runaway button, picks one of five finalists, chooses a forfeit, reads the house rules and taps a final button that sends hearts. Wine, rose and gold colors with a serif heading font.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0710;--card:#1a1022;--red:#ff3b4e;--gold:#ffc857;--ink:#f6eef8;--mute:#a995b3}
+:root{--bg:#14040c;--card:#2a0b1a;--rose:#ff5d8f;--gold:#f4c9a8;--ink:#fff1f4;--mute:#c9a0b0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{background:radial-gradient(120% 60% at 50% 0%,#3a0f24 0%,var(--bg) 70%) no-repeat}
-main{max-width:440px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 18px calc(env(safe-area-inset-bottom) + 20px)}
-.page{display:none;flex:1;flex-direction:column;justify-content:center;gap:16px;padding:24px 0;animation:rise .45s both}
+body{background:radial-gradient(120% 70% at 50% 0%,#5a0f33 0%,#2b0818 45%,var(--bg) 85%) no-repeat;background-attachment:fixed}
+main{max-width:440px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 18px calc(env(safe-area-inset-bottom) + 20px);position:relative;z-index:1}
+.serif,h1,.big{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg span{position:absolute;bottom:-40px;opacity:0;animation:drift linear infinite}
+@keyframes drift{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.35}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.page{display:none;flex:1;flex-direction:column;justify-content:center;gap:16px;padding:24px 0;animation:rise .5s both}
 .page.show{display:flex}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
-.tag{letter-spacing:.22em;font-size:12px;color:var(--gold);text-transform:uppercase}
-h1{font-size:32px;line-height:1.1;margin:0}
+.tag{letter-spacing:.24em;font-size:12px;color:var(--gold);text-transform:uppercase;text-align:center}
+h1{font-size:36px;line-height:1.1;margin:0;font-weight:800}
+h1 em{color:var(--rose);font-style:italic}
 .hint{color:var(--mute);font-size:14px}
-.card{background:var(--card);border:1px solid #ffffff14;border-radius:22px;padding:22px}
-.big{font-size:28px;font-weight:800;line-height:1.15;margin:6px 0 10px}
-.body{font-size:16px;line-height:1.5;color:var(--ink)}
-.small{color:var(--mute);font-size:13px;margin-top:10px}
+.card{background:linear-gradient(160deg,#3a1024,var(--card));border:1px solid #f4c9a833;border-radius:24px;padding:24px;box-shadow:0 14px 40px #00000066,inset 0 1px 0 #ffffff12}
+.big{font-size:28px;font-weight:800;line-height:1.15;margin:6px 0 12px}
+.body{font-size:16px;line-height:1.55}
+.small{color:var(--mute);font-size:13px;margin-top:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.pill{flex:1 1 auto;padding:14px;border-radius:14px;border:1.5px solid #ffffff26;background:#ffffff08;color:var(--ink);font:inherit;font-size:15px;text-align:center}
-.pill.on{border-color:var(--red);background:#ff3b4e22}
-.btn{display:block;width:100%;text-align:center;text-decoration:none;padding:16px;border-radius:16px;border:0;background:var(--red);color:#fff;font:inherit;font-weight:700;font-size:17px;box-shadow:0 8px 24px #ff3b4e55}
-.btn.alt{background:#5865f2;box-shadow:0 8px 24px #5865f255}
-.btn[aria-disabled=true],.btn:disabled{opacity:.4;box-shadow:none}
-input[type=text]{width:100%;padding:15px;border-radius:14px;border:1.5px solid #ffffff26;background:#ffffff08;color:var(--ink);font:inherit;font-size:16px;margin-top:12px}
+.pill{flex:1 1 auto;padding:14px;border-radius:14px;border:1.5px solid #f4c9a833;background:#ffffff08;color:var(--ink);font:inherit;font-size:15px;text-align:center}
+.pill.on{border-color:var(--rose);background:#ff5d8f26}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;border-radius:16px;border:1.5px solid #f4c9a833;background:#ffffff08;color:var(--ink);font:inherit;font-size:17px;text-align:left}
+.opt::after{content:"♡";margin-left:auto;font-size:20px;color:var(--mute)}
+.opt.on{border-color:var(--rose);background:#ff5d8f26}
+.opt.on::after{content:"♥";color:var(--rose)}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;padding:16px;border-radius:16px;border:0;background:linear-gradient(135deg,#ff5d8f,#e63d78);color:#fff;font:inherit;font-weight:700;font-size:17px;box-shadow:0 8px 26px #ff5d8f55}
+.btn:disabled{opacity:.4;box-shadow:none}
 .rules{margin:12px 0 0;padding:0;list-style:none;counter-reset:r}
-.rules li{counter-increment:r;display:flex;gap:12px;padding:11px 0;border-top:1px solid #ffffff12;font-size:16px;line-height:1.4}
+.rules li{counter-increment:r;display:flex;gap:12px;padding:12px 0;border-top:1px solid #f4c9a822;font-size:16px;line-height:1.4}
 .rules li:first-child{border-top:0}
-.rules li::before{content:counter(r);flex:0 0 26px;height:26px;border-radius:50%;background:var(--red);font-size:13px;font-weight:700;display:grid;place-items:center}
+.rules li::before{content:"♥";flex:0 0 26px;color:var(--rose);font-size:18px}
 /* envelope */
-.env{width:260px;height:170px;position:relative;cursor:pointer;border:0;background:none;padding:0;margin:0 auto;animation:float 3s ease-in-out infinite}
-.env .eb{position:absolute;inset:0;background:linear-gradient(160deg,#2a1636,#1a1022);border:2px solid var(--red);border-radius:14px;box-shadow:0 0 40px #ff3b4e55}
-.env .flap{position:absolute;left:0;right:0;top:0;height:95px;background:var(--red);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;transform-origin:top;transition:transform .6s}
-.env .seal{position:absolute;left:50%;top:70px;transform:translateX(-50%);font-size:30px;transition:opacity .3s}
+.env{width:270px;height:178px;position:relative;cursor:pointer;border:0;background:none;padding:0;margin:0 auto;animation:float 3.2s ease-in-out infinite}
+.env .eb{position:absolute;inset:0;background:linear-gradient(160deg,#4a1230,#2a0b1a);border:2px solid var(--gold);border-radius:14px;box-shadow:0 0 50px #ff5d8f44}
+.env .flap{position:absolute;left:0;right:0;top:0;height:100px;background:linear-gradient(180deg,#7a1c47,#5a1236);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;transform-origin:top;transition:transform .6s}
+.env .seal{position:absolute;left:50%;top:72px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7aa5,#c91f5a);display:grid;place-items:center;font-size:20px;box-shadow:0 4px 12px #0008;transition:opacity .3s}
 .env.open .flap{transform:rotateX(180deg)}.env.open .seal{opacity:0}
 @keyframes float{50%{transform:translateY(-8px)}}
 #cover{text-align:center;align-items:center}
 /* yes/no */
 #yn{position:relative;height:150px;margin-top:6px}
 #yn button{position:absolute;top:70px;font:inherit;font-size:17px;font-weight:700;padding:15px 0;width:46%;border-radius:16px;border:0;touch-action:none}
-#yes{left:0;background:var(--red);color:#fff}
+#yes{left:0;background:linear-gradient(135deg,#ff5d8f,#e63d78);color:#fff;box-shadow:0 8px 22px #ff5d8f55}
 #no{right:0;background:#ffffff14;color:var(--ink);transition:all .18s}
 #yesmsg{display:none;font-size:20px;font-weight:700;margin-top:6px}
 /* nav */
@@ -52,27 +62,28 @@ nav{display:none;align-items:center;gap:14px;padding-top:6px}
 nav.show{display:flex}
 .dots{display:flex;gap:6px;flex:0 0 auto}
 .dot{width:8px;height:8px;border-radius:50%;background:#ffffff2e}
-.dot.on{background:var(--red);width:22px;border-radius:5px}
+.dot.on{background:var(--rose);width:22px;border-radius:5px}
 #next{flex:1}
 .heart{position:fixed;pointer-events:none;z-index:9;animation:fly 1.6s ease-out both}
 @keyframes fly{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3)}}
 </style>
 </head>
 <body>
+<div class="bg" id="bg" aria-hidden="true"></div>
 <main>
 
 <section class="page show" id="cover">
-  <div class="tag">Sealed envelope</div>
-  <button class="env" id="env" aria-label="Open invitation"><div class="eb"></div><div class="flap"></div><div class="seal">🔴</div></button>
-  <h1>You've been summoned.</h1>
+  <div class="tag">For you, only you</div>
+  <button class="env" id="env" aria-label="Open invitation"><div class="eb"></div><div class="flap"></div><div class="seal">♥</div></button>
+  <h1>You've got a <em>date</em> tonight.</h1>
   <div class="hint">Tap the envelope</div>
 </section>
 
 <section class="page" data-step>
   <div class="tag">Tonight</div>
   <div class="card">
-    <div class="big">Bigg Boss S20 finale, together</div>
-    <div class="body">Tonight at 9:00 PM IST. Discord stream, our usual screen share. I'll be there early to set it up, so just join whenever you're ready.</div>
+    <div class="big">Bigg Boss S20 finale, just us</div>
+    <div class="body">Tonight at 9:00 PM IST. Discord stream, our usual screen share. I'll be there early to set it up, so join whenever you're ready and get comfy.</div>
   </div>
 </section>
 
@@ -85,12 +96,18 @@ nav.show{display:flex}
   </div>
 </section>
 
-<section class="page" data-step>
-  <div class="tag">Prediction</div>
+<section class="page" data-step data-gate="pick">
+  <div class="tag">Your prediction</div>
   <div class="card">
-    <div class="big">Who wins tonight?</div>
-    <div class="body">Pick your winner. No changing it once the host starts talking.</div>
-    <input type="text" id="pick" placeholder="Type the name" autocomplete="off" maxlength="40">
+    <div class="big">Who takes the trophy?</div>
+    <div class="body">Pick one of the five finalists.</div>
+    <div class="list" id="finalists">
+      <button class="opt">Qazi Touqeer</button>
+      <button class="opt">Arishfa Khan</button>
+      <button class="opt">Gullu</button>
+      <button class="opt">Yung DSA</button>
+      <button class="opt">ScoutOP</button>
+    </div>
   </div>
 </section>
 
@@ -129,18 +146,21 @@ nav.show{display:flex}
 
 <script>
 const $=s=>document.querySelector(s);
+// soft floating hearts in the background
+(()=>{const bg=$('#bg'),e=['♥','♡','❤'];for(let k=0;k<14;k++){const s=document.createElement('span');s.textContent=e[k%3];s.style.left=(Math.random()*100)+'%';s.style.fontSize=(14+Math.random()*22)+'px';s.style.color=k%2?'#ff5d8f':'#f4c9a8';s.style.animationDuration=(10+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*14)+'s';bg.appendChild(s)}})();
+
 const cover=$('#cover'),steps=[...document.querySelectorAll('[data-step]')],nav=$('#nav'),next=$('#next'),dots=$('#dots');
-let i=-1,said=false;
+let i=-1,said=false,pick='',bet='';
 steps.forEach(()=>{const d=document.createElement('div');d.className='dot';dots.appendChild(d)});
 
+function gateOk(n){const g=steps[n].dataset.gate;return g==='yes'?said:g==='pick'?!!pick:true}
 function show(n){
   i=n;cover.classList.remove('show');
   steps.forEach((s,k)=>s.classList.toggle('show',k===n));
   [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===n));
   nav.classList.add('show');
-  const last=n===steps.length-1;
-  next.style.display=last?'none':'block';
-  next.disabled=steps[n].dataset.gate==='yes'&&!said;
+  next.style.display=n===steps.length-1?'none':'block';
+  next.disabled=!gateOk(n);
   next.textContent=n===0?"Show me":"Next";
   scrollTo(0,0);
 }
@@ -155,27 +175,27 @@ function dodge(e){e&&e.preventDefault();tries++;
   no.textContent=["No","Really?","Nope, try again","Too slow","Just say yes","😏"][Math.min(tries,5)];
   $('#yes').style.transform='scale('+Math.min(1+tries*.08,1.4)+')'}
 ['pointerdown','touchstart','mouseenter'].forEach(ev=>no.addEventListener(ev,dodge,{passive:false}));
-$('#yes').addEventListener('click',()=>{said=true;yn.style.display='none';$('#yesmsg').style.display='block';next.disabled=false;update()});
+$('#yes').addEventListener('click',()=>{said=true;yn.style.display='none';$('#yesmsg').style.display='block';next.disabled=false});
+
+// finalists (single choice)
+document.querySelectorAll('#finalists .opt').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#finalists .opt').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');pick=b.textContent.trim();next.disabled=false}));
 
 // bet
-let bet='';
 document.querySelectorAll('#bets .pill').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#bets .pill').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');bet=b.textContent.trim();update()}));
-$('#pick').addEventListener('input',update);
-
-function update(){}
+  b.classList.add('on');bet=b.textContent.trim()}));
 
 // dummy submit reacts with hearts
 $('#sub').addEventListener('click',e=>{
   const b=e.currentTarget,r=b.getBoundingClientRect();
-  b.textContent='Sent 💌';b.style.background='#ff5d8f';
-  $('#sm').textContent='Delivered. Be on time tonight, baby girl 😘';
+  b.textContent='Sent 💌';
+  $('#sm').textContent='Delivered'+(pick?'. '+pick+' is locked in':'')+'. Be on time tonight, baby girl 😘';
   const em=['❤️','💖','😘','💕','💗'];
   for(let k=0;k<22;k++){
     const h=document.createElement('span');
-    h.textContent=em[k%em.length];
-    h.className='heart';
+    h.textContent=em[k%em.length];h.className='heart';
     h.style.left=(r.left+Math.random()*r.width)+'px';
     h.style.top=(r.top+r.height/2)+'px';
     h.style.setProperty('--dx',(Math.random()*120-60)+'px');
